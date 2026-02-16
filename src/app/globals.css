@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #020617; /* slate-950 */
+  color: #f9fafb; /* slate-50 */
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #38bdf8; /* sky-400 */
+}
+
+a:hover {
+  color: #7dd3fc; /* sky-300 */
+}
+
