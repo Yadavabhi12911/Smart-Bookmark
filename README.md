@@ -80,6 +80,27 @@ Open [http://localhost:3000](http://localhost:3000) to see the app.
 
 ---
 
+---
+
+## 📝 Lessons Learned & Troubleshooting
+
+### 1. Supabase OAuth failing on Vercel
+**Problem**: OAuth worked locally but failed in production with: "We couldn't verify your login".
+**Root Cause**: Next.js middleware was intercepting `/auth/callback`, preventing Supabase from setting cookies.
+**Solution**: Excluded auth routes from middleware matcher:
+```typescript
+matcher: ["/((?!_next|favicon.ico|auth).*)"]
+```
+**Lesson**: Auth callbacks must bypass middleware in edge environments to allow cookie headers to pass through correctly.
+
+### 2. OAuth redirect loops in App Router
+**Problem**: Users logged in but were redirected back to `/`.
+**Root Cause**: Missing SSR-safe session exchange using `exchangeCodeForSession`.
+**Solution**: Implemented a proper App Router callback route using `@supabase/ssr`.
+**Lesson**: Client-only Supabase auth is not sufficient in App Router apps; server-side code exchange is required to sync sessions between client and server.
+
+---
+
 ## 🏗️ Architecture
 
 This project follows a feature-based structure for better maintainability:
